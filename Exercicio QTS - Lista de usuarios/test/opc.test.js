@@ -1,25 +1,37 @@
-//let resp = await fetch('http://192.168.0.164:3000/usuarios')
-//let dados = await resp.json()
+import { jest } from '@jest/globals';
+import { criarOperacoesUsuario } from '../bd/operacoes.js';
 
-import {usuarios} from "../bd/bd.js"
+const usuarios = [
+    { id: 1, nome: 'Ana Silva', senha: 'Ana#2026!Pass', papel: 'adm' },
+    { id: 2, nome: 'Bruno Costa', senha: 'B1uN0_c0st4', papel: 'usuário' }
+];
 
-// 1
-test("testar numero de usuarios", async ()=>{
+test('testar login e senha válidos', async () => {
+    const execute = jest.fn().mockResolvedValue([[usuarios[0]]]);
+    const operacoes = criarOperacoesUsuario({ execute });
 
-    console.log (usuarios)
-    expect(10).toBe(usuarios.length)
-})
+    const usuario = await operacoes.buscarUsuarioPorEmail('ana.silva@example.com');
+    expect(usuario.nome).toBe('Ana Silva');
+    expect(usuario.senha).toBe('Ana#2026!Pass');
+});
 
-// 2
-test("testar contas adm", async ()=>{
+test('retornar todos os usuários', async () => {
+    const operacoes = criarOperacoesUsuario({ 
+        execute: jest.fn().mockResolvedValue([usuarios]) 
+    });
+    await expect(operacoes.listarUsuarios()).resolves.toHaveLength(2);
+});
 
-    console.log (usuarios.filter(usuarios => usuarios.papel === "adm"))
-    expect(10).toBe(usuarios.length)
-})
+test('retornar apenas usuários administradores', async () => {
+    const operacoes = criarOperacoesUsuario({ 
+        execute: jest.fn().mockResolvedValue([[usuarios[0]]]) 
+    });
+    await expect(operacoes.listarAdministradores()).resolves.toEqual([usuarios[0]]);
+});
 
-// 3
-test("testar contas dos usuários", async ()=>{
-
-    console.log (usuarios.filter(usuarios => usuarios.papel === "usuário"))
-    expect(10).toBe(usuarios.length)
-})
+test('retornar apenas usuários não administradores', async () => {
+    const operacoes = criarOperacoesUsuario({ 
+        execute: jest.fn().mockResolvedValue([[usuarios[1]]])
+     });
+    await expect(operacoes.listarNaoAdministradores()).resolves.toEqual([usuarios[1]]);
+});

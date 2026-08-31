@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QTS — relatório de testes</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <nav class="topbar" aria-label="Navegação principal">
+      <a class="brand" href="#top"><span>◼</span> maykisz_</a>
+      <p>lista de usuários / relatório</p>
+      <span class="run-id">RUN #042</span>
+    </nav>
+
+    <header id="top" class="intro">
+      <div>
+        <p class="kicker">test run complete</p>
+        <h1>Tudo passou.<br><i>Do jeito certo.</i></h1>
+      </div>
+      <div class="result-stamp" aria-label="7 de 7 testes aprovados">
+        <strong>7/7</strong><span>passed</span>
+      </div>
+    </header>
+
+    <section class="metrics" aria-label="Resumo da execução">
+      <div><span>STATUS</span><strong class="green">PASS</strong></div>
+      <div><span>SUÍTES</span><strong>04</strong></div>
+      <div><span>DURAÇÃO</span><strong>1.11s</strong></div>
+      <div><span>AMBIENTE</span><strong>Jest · Node</strong></div>
+    </section>
+
+    <section class="list-head">
+      <div><span class="kicker">especificações</span><h2>7 demandas do exercício</h2></div>
+      <p>Clique em uma demanda para ler o teste.</p>
+    </section>
+    <section id="tests" class="tests" aria-label="Testes aprovados"></section>
+  </main>
+
+  <dialog id="code-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-top">
+      <div><p class="kicker" id="dialog-suite"></p><h2 id="dialog-title"></h2></div>
+      <button class="close" type="button" aria-label="Fechar código">×</button>
+    </div>
+    <div class="code-meta"><span id="dialog-file"></span><span>● passed</span></div>
+    <pre><code id="dialog-code"></code></pre>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
